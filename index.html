@@ -4,20 +4,22 @@
 <meta name="robots" content="noindex,nofollow">
 <title>今日穿搭</title>
 <style>
-html,body{margin:0;padding:0;background:#f3ede4;color:#3a332a;font-family:-apple-system,sans-serif;height:100%;overflow:hidden}
-#top{text-align:center;padding:18px 0 10px}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:-apple-system,sans-serif;color:#3a332a}
+#bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url(bg.jpg) center center no-repeat;background-size:cover}
+#top{position:absolute;top:0;left:0;width:100%;text-align:center;padding:16px 0 8px;background:rgba(243,237,228,.75)}
 #top .d{font-size:30px;font-weight:600;letter-spacing:2px}
-#top .w{font-size:21px;color:#8a7f6e;margin-top:5px;letter-spacing:1px}
-#wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap;height:80%}
-.slide{display:inline-block;width:100%;height:100%;vertical-align:top;text-align:center;white-space:normal}
-.slide img{height:88%;max-width:94%;border-radius:14px;box-shadow:0 6px 24px rgba(90,70,50,.25)}
-.slide .t{font-size:26px;font-weight:600;margin-top:14px;letter-spacing:2px}
-.slide .s{font-size:20px;color:#8a7f6e;margin-top:5px;padding:0 24px}
-#dots{text-align:center;font-size:19px;color:#a99a85;padding-top:6px;letter-spacing:2px}
+#top .w{font-size:21px;color:#6e6252;margin-top:4px}
+#wrap{position:absolute;top:0;left:0;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap}
+.slide{display:inline-block;width:100%;height:100%;vertical-align:top;text-align:center;white-space:normal;position:relative}
+.slide img{height:72%;margin-top:17%}
+.slide .cap{position:absolute;bottom:0;left:0;width:100%;padding:12px 0 18px;background:rgba(243,237,228,.82)}
+.slide .t{font-size:26px;font-weight:600;letter-spacing:2px}
+.slide .s{font-size:20px;color:#6e6252;margin-top:4px;padding:0 24px}
+.slide .hint{font-size:18px;color:#a99a85;margin-top:6px;letter-spacing:2px}
 </style></head><body>
+<div id="bg"></div>
+<div id="wrap"><div class="slide"><img src="model1.png"><div class="cap"><div class="t">今日推荐</div><div class="s">黑短款皮草 + 浅蓝灰毛衣 + 黑喇叭牛仔裤</div><div class="hint">左滑看下一套 · 4 套</div></div></div><div class="slide"><img src="model2.png"><div class="cap"><div class="t">文艺版</div><div class="s">黑皮草 + 格子裙 + 灰打底裤</div><div class="hint">左滑看下一套 · 4 套</div></div></div><div class="slide"><img src="model3.png"><div class="cap"><div class="t">保暖版</div><div class="s">棕羽绒 + 喇叭牛仔裤</div><div class="hint">左滑看下一套 · 4 套</div></div></div><div class="slide"><img src="model4.png"><div class="cap"><div class="t">出片版</div><div class="s">黑外套 + 百褶裙</div><div class="hint">左滑看下一套 · 4 套</div></div></div></div>
 <div id="top"><div class="d">12月29日 星期二</div><div class="w">南京 多云 -1~11℃</div></div>
-<div id="wrap"><div class="slide"><img src="outfit1.jpg"><div class="t">今日推荐</div><div class="s">黑短款皮草 + 浅蓝灰毛衣 + 黑喇叭牛仔裤</div></div><div class="slide"><img src="outfit2.jpg"><div class="t">文艺版</div><div class="s">黑皮草 + 格子裙 + 灰打底裤</div></div><div class="slide"><img src="outfit3.jpg"><div class="t">保暖版</div><div class="s">棕羽绒 + 喇叭牛仔裤</div></div><div class="slide"><img src="outfit4.jpg"><div class="t">出片版</div><div class="s">黑外套 + 百褶裙</div></div></div>
-<div id="dots">左滑看下一套 · 4 套</div>
 <script>
 setInterval(function(){var d=new Date();var h=d.getHours();if(h>=7&&h<8){location.reload();}},900000);
 </script>
