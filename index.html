@@ -10,7 +10,7 @@
    - 不要给 #wrap 加 translate3d 硬件加速：整条 4 屏宽的大合成层在老 Safari 会花屏
    - 模特阴影预烘焙进 model PNG（normalize_models.py），CSS 不做滤镜 */
 html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:-apple-system,sans-serif;color:#3a332a;background:#f3ede4}
-#bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url(bg.jpg?v=20261230c) center center no-repeat;background-size:cover}
+#bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url(bg.jpg?v=20261230d) center center no-repeat;background-size:cover}
 #top{position:absolute;top:0;left:0;width:100%;text-align:center;padding:14px 0 8px;background:#f3ede4;z-index:30}
 #top .d{font-size:30px;font-weight:600;letter-spacing:2px}
 #top .w{font-size:21px;color:#6e6252;margin-top:4px}
@@ -21,6 +21,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:-apple-syst
 /* 单品卡片左右分列（2026-12-30 用户定）：模特居中，单品左一半右一半，
    6件左3右3、7件左4右3，从模特身上分别向左右飞出。
    卡片宽 16.5%（约127px，比旧右侧一列的74px大一档），名称14px在图下方。
+   列位置 left/right:13.5% 紧贴模特两侧（2026-12-30 用户实测贴边1.2%与模特空隙太大后改）：
+   卡片内侧边在30%，人物宽约230–260px居中、边缘约33–35%，只留小间隙，不挡主体不贴屏边。
+   飞出起始 translate3d ±170%（卡片中心到模特中心距离），改列位置时同步改这个值。
    每列 top 按该列件数：4件->[13.5,31,48.5,66]%，3件->[22,39.5,57]%，
    2件->[31,48.5]%，1件->[39.5]%。inline style 给 top 和 transition-delay（每张+60ms）。
    默认 visibility:hidden 不参与合成，点开时 JS 先加 .show 再加 .open 触发飞出。 */
@@ -43,7 +46,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:-apple-syst
 </div>
 所有资源 URL 带 ?v=日期 版本号防老 Safari 缓存旧图。只放衣柜里真实有的单品平铺图；
 效果图补入的缺失单品（如保暖靴）不要放。生成时不要把本注释里的示例替换成真实 slides。 -->
-<div id="wrap"><div class="slide" data-name="今日推荐"><img class="model" src="model1.png?v=20261230c"><div class="item l" style="top:22%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item1-1.jpg?v=20261230c"><div class="n">香芋紫羽绒服</div></div><div class="item l" style="top:39.5%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item1-2.jpg?v=20261230c"><div class="n">米白提花上衣</div></div><div class="item l" style="top:57%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item1-3.jpg?v=20261230c"><div class="n">米白阔腿裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item1-4.jpg?v=20261230c"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item1-5.jpg?v=20261230c"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item1-6.jpg?v=20261230c"><div class="n">黑手提包</div></div></div><div class="slide" data-name="文艺版"><img class="model" src="model2.png?v=20261230c"><div class="item l" style="top:13.5%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item2-1.jpg?v=20261230c"><div class="n">棕牛角扣外套</div></div><div class="item l" style="top:31%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item2-2.jpg?v=20261230c"><div class="n">灰圆领上衣</div></div><div class="item l" style="top:48.5%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item2-3.jpg?v=20261230c"><div class="n">黑百褶短裙</div></div><div class="item l" style="top:66%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item2-4.jpg?v=20261230c"><div class="n">浅灰打底裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item2-5.jpg?v=20261230c"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item2-6.jpg?v=20261230c"><div class="n">彩色针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:360ms;transition-delay:360ms"><img src="item2-7.jpg?v=20261230c"><div class="n">黑手提包</div></div></div><div class="slide" data-name="保暖版"><img class="model" src="model3.png?v=20261230c"><div class="item l" style="top:13.5%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item3-1.jpg?v=20261230c"><div class="n">黑短羽绒</div></div><div class="item l" style="top:31%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item3-2.jpg?v=20261230c"><div class="n">驼色半高领</div></div><div class="item l" style="top:48.5%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item3-3.jpg?v=20261230c"><div class="n">焦糖毛衣</div></div><div class="item l" style="top:66%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item3-4.jpg?v=20261230c"><div class="n">黑阔腿牛仔裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item3-5.jpg?v=20261230c"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item3-6.jpg?v=20261230c"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:360ms;transition-delay:360ms"><img src="item3-7.jpg?v=20261230c"><div class="n">黑手提包</div></div></div><div class="slide" data-name="出片版"><img class="model" src="model4.png?v=20261230c"><div class="item l" style="top:22%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item4-1.jpg?v=20261230c"><div class="n">棕狐狸毛外套</div></div><div class="item l" style="top:39.5%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item4-2.jpg?v=20261230c"><div class="n">蓝紫半高领打底</div></div><div class="item l" style="top:57%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item4-3.jpg?v=20261230c"><div class="n">黑喇叭牛仔裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item4-4.jpg?v=20261230c"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item4-5.jpg?v=20261230c"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item4-6.jpg?v=20261230c"><div class="n">黑手提包</div></div></div></div>
+<div id="wrap"><div class="slide" data-name="今日推荐"><img class="model" src="model1.png?v=20261230d"><div class="item l" style="top:22%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item1-1.jpg?v=20261230d"><div class="n">香芋紫羽绒服</div></div><div class="item l" style="top:39.5%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item1-2.jpg?v=20261230d"><div class="n">米白提花上衣</div></div><div class="item l" style="top:57%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item1-3.jpg?v=20261230d"><div class="n">米白阔腿裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item1-4.jpg?v=20261230d"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item1-5.jpg?v=20261230d"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item1-6.jpg?v=20261230d"><div class="n">黑手提包</div></div></div><div class="slide" data-name="文艺版"><img class="model" src="model2.png?v=20261230d"><div class="item l" style="top:13.5%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item2-1.jpg?v=20261230d"><div class="n">棕牛角扣外套</div></div><div class="item l" style="top:31%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item2-2.jpg?v=20261230d"><div class="n">灰圆领上衣</div></div><div class="item l" style="top:48.5%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item2-3.jpg?v=20261230d"><div class="n">黑百褶短裙</div></div><div class="item l" style="top:66%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item2-4.jpg?v=20261230d"><div class="n">浅灰打底裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item2-5.jpg?v=20261230d"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item2-6.jpg?v=20261230d"><div class="n">彩色针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:360ms;transition-delay:360ms"><img src="item2-7.jpg?v=20261230d"><div class="n">黑手提包</div></div></div><div class="slide" data-name="保暖版"><img class="model" src="model3.png?v=20261230d"><div class="item l" style="top:13.5%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item3-1.jpg?v=20261230d"><div class="n">黑短羽绒</div></div><div class="item l" style="top:31%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item3-2.jpg?v=20261230d"><div class="n">驼色半高领</div></div><div class="item l" style="top:48.5%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item3-3.jpg?v=20261230d"><div class="n">焦糖毛衣</div></div><div class="item l" style="top:66%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item3-4.jpg?v=20261230d"><div class="n">黑阔腿牛仔裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item3-5.jpg?v=20261230d"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item3-6.jpg?v=20261230d"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:360ms;transition-delay:360ms"><img src="item3-7.jpg?v=20261230d"><div class="n">黑手提包</div></div></div><div class="slide" data-name="出片版"><img class="model" src="model4.png?v=20261230d"><div class="item l" style="top:22%;-webkit-transition-delay:0ms;transition-delay:0ms"><img src="item4-1.jpg?v=20261230d"><div class="n">棕狐狸毛外套</div></div><div class="item l" style="top:39.5%;-webkit-transition-delay:60ms;transition-delay:60ms"><img src="item4-2.jpg?v=20261230d"><div class="n">蓝紫半高领打底</div></div><div class="item l" style="top:57%;-webkit-transition-delay:120ms;transition-delay:120ms"><img src="item4-3.jpg?v=20261230d"><div class="n">黑喇叭牛仔裤</div></div><div class="item r" style="top:22%;-webkit-transition-delay:180ms;transition-delay:180ms"><img src="item4-4.jpg?v=20261230d"><div class="n">灰围巾</div></div><div class="item r" style="top:39.5%;-webkit-transition-delay:240ms;transition-delay:240ms"><img src="item4-5.jpg?v=20261230d"><div class="n">耳罩针织帽</div></div><div class="item r" style="top:57%;-webkit-transition-delay:300ms;transition-delay:300ms"><img src="item4-6.jpg?v=20261230d"><div class="n">黑手提包</div></div></div></div>
 <div id="pick">今天就穿这套</div>
 <div id="hint">左滑查看下一套 · 点模特看单品</div>
 <div id="top"><div class="d">12月30日 星期三</div><div class="w">南京 多云 3~10℃</div></div>
@@ -74,6 +77,63 @@ for(var i=0;i<slides.length;i++){(function(slide){
     }},false);
 })(slides[i]);}
 refreshPick();
+/* 左滑自动定位（2026-12-30 用户定）：滑一下自动吸附到下一套正中间，不停在一半。
+   老 iPad iOS 8 不支持 CSS scroll-snap（iOS 11 才有），JS 实现：
+   松手时按滑动方向+距离定目标套（轻滑>30px 或快甩就翻一页，不用滑过半屏；
+   没达到阈值就吸附回原来那套）；等原生惯性减弱或到达目标后，
+   用缓动动画把 scrollLeft 对齐到整屏宽整数倍（250–350ms）。
+   新触摸会取消正在进行的吸附；点模特判定（位移<14px）不受影响。 */
+var raf=window.requestAnimationFrame||function(cb){return setTimeout(cb,16);};
+var snapAnim=null,snapMonitor=null;
+function cancelSnap(){if(snapAnim){clearTimeout(snapAnim);snapAnim=null;}
+  if(snapMonitor){clearTimeout(snapMonitor);snapMonitor=null;}}
+function animateTo(targetLeft){
+  var startLeft=wrap.scrollLeft,dist=targetLeft-startLeft;
+  if(Math.abs(dist)<1){wrap.scrollLeft=targetLeft;refreshPick();return;}
+  var dur=Math.abs(dist)>wrap.clientWidth*0.6?350:280;
+  var t0=new Date().getTime();
+  function step(){
+    var p=(new Date().getTime()-t0)/dur;if(p>1)p=1;
+    var ease=1-Math.pow(1-p,3);
+    wrap.scrollLeft=startLeft+dist*ease;
+    if(p<1){snapAnim=setTimeout(step,16);}
+    else{snapAnim=null;wrap.scrollLeft=targetLeft;lastIdx=-1;refreshPick();}
+  }
+  step();
+}
+function snapTo(idx){
+  if(idx<0)idx=0;if(idx>slides.length-1)idx=slides.length-1;
+  var targetLeft=idx*wrap.clientWidth;
+  /* 先等原生惯性：到达目标就停稳，惯性减弱就接管缓动吸附，最多等 1.2 秒 */
+  var lastPos=wrap.scrollLeft,stillFrames=0,t0=new Date().getTime();
+  function monitor(){
+    var pos=wrap.scrollLeft,vel=pos-lastPos;lastPos=pos;
+    /* 用力甩过头时顺势改到再下一套的中间，不硬拽回来 */
+    if(pos>targetLeft+wrap.clientWidth*0.5&&targetLeft<(slides.length-1)*wrap.clientWidth)targetLeft+=wrap.clientWidth;
+    if(pos<targetLeft-wrap.clientWidth*0.5&&targetLeft>0)targetLeft-=wrap.clientWidth;
+    if(Math.abs(pos-targetLeft)<2){wrap.scrollLeft=targetLeft;snapMonitor=null;lastIdx=-1;refreshPick();return;}
+    if(Math.abs(vel)<2)stillFrames++;else stillFrames=0;
+    if(stillFrames>=2||new Date().getTime()-t0>1200){snapMonitor=null;animateTo(targetLeft);return;}
+    snapMonitor=setTimeout(monitor,16);
+  }
+  monitor();
+}
+var touchStartX=0,touchStartIdx=0,touchStartTime=0;
+wrap.addEventListener('touchstart',function(e){
+  cancelSnap();
+  touchStartX=e.touches[0].clientX;
+  touchStartIdx=currentIndex();
+  touchStartTime=new Date().getTime();
+},false);
+wrap.addEventListener('touchend',function(e){
+  var dx=touchStartX-e.changedTouches[0].clientX; /* 正=左滑看下一套 */
+  var dt=new Date().getTime()-touchStartTime;
+  var vel=dt>0?dx/dt:0;
+  var target=touchStartIdx;
+  if(dx>30||(dx>15&&vel>0.3))target=touchStartIdx+1;
+  else if(dx<-30||(dx<-15&&vel<-0.3))target=touchStartIdx-1;
+  if(Math.abs(dx)>=14)snapTo(target);
+},false);
 setInterval(function(){var d=new Date();var h=d.getHours();if(h>=7&&h<8){location.reload();}},900000);
 </script>
 </body></html>
